@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        input {
+            padding: 8px;
+            width: 80px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<h2>Benjamin`s Calculator</h2>
+
+<input id="num1" type="number" placeholder="First">
+<input id="num2" type="number" placeholder="Second">
+
+<br>
+
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">-</button>
+<button onclick="calculate('*')">*</button>
+<button onclick="calculate('/')">/</button>
+
+<div id="result">Result: </div>
+
+<script>
+function calculate(operator) {
+    var n1 = Number(document.getElementById("num1").value);
+    var n2 = Number(document.getElementById("num2").value);
+
+    if (isNaN(n1) || isNaN(n2)) {
+        alert ("Please enter both numbers");
+        return;
+    }
+
+    var answer; 
+
+    if (operator === "+") {
+        answer = n1 + n2;
+    }
+    else if (operator === "-") {
+        answer = n1 - n2;
+    }
+    else if (operator === "*") {
+        answer = n1 * n2;
+    }
+    else if ( operator === "/") {
+        answer = n1 / n2;
+    }
+
+    document.getElementById("result").innerHTML = "Result: " + answer;
+}
+</script>
+
+</body>
+</html>
